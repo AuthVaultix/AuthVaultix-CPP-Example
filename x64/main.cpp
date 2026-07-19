@@ -19,7 +19,14 @@ int main() {
     auto secret = skCrypt("app_secret"); // Application secret
     auto version = skCrypt("1.0"); // Application version. 
 
-    AuthVaultixClient client(name.decrypt(), ownerid.decrypt(), secret.decrypt(), version.decrypt());
+    AuthVaultixClient client(
+        name.decrypt(),
+        ownerid.decrypt(),
+        secret.decrypt(),
+        version.decrypt()
+      //  "Your_Path_Here" // token path here
+    );
+
 
     std::cout << "[+] Initializing SDK...\n\n";
 

@@ -2,15 +2,17 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <winsock2.h>
 #include <windows.h>
 #include <winhttp.h>
 #include <bcrypt.h>
 #include <ntstatus.h>
 #include <nlohmann/json.hpp>
-
+#include <fstream>
 
 #pragma comment(lib, "winhttp.lib")
 #pragma comment(lib, "bcrypt.lib")
+#pragma comment(lib, "ws2_32.lib")
 
 using json = nlohmann::json;
 
@@ -52,7 +54,7 @@ namespace AuthVaultix {
 
     class AuthVaultixClient {
     public:
-        AuthVaultixClient(std::string name, std::string ownerid, std::string secret, std::string version);
+        AuthVaultixClient(std::string name, std::string ownerid, std::string secret, std::string version, std::string tokenPath = "");
 
         bool init();
         bool login(std::string username, std::string password);
@@ -60,6 +62,8 @@ namespace AuthVaultix {
         bool license_login(std::string key);
         bool check();
         bool upgrade(std::string username, std::string key);
+        bool web_login();
+        void button(std::string buttonName);
 
         bool log(std::string message);
         bool report_tampering(std::string reason, RiskLevel risk = RiskLevel::High);
@@ -100,14 +104,13 @@ namespace AuthVaultix {
         std::string owner_id;
         std::string secret;
         std::string version;
+        std::string token_path;
         std::string session_id;
         std::string enc_key;
 
         HANDLE heartbeat_thread = NULL;
         bool heartbeat_running = false;
         static DWORD WINAPI HeartbeatThreadProc(LPVOID lpParam);
-
-
 
         void check_session(const json& j);
         void error(std::string msg);

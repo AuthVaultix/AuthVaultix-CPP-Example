@@ -7,7 +7,7 @@
 #include <winhttp.h>
 #include <bcrypt.h>
 #include <ntstatus.h>
-#include <nlohmann/json.hpp>
+#include "json.hpp"
 #include <fstream>
 
 #pragma comment(lib, "winhttp.lib")
